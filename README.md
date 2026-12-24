@@ -1,17 +1,32 @@
-# Unity Slot Game
+# Slot Machine 2D
 
-## Overview
-A 3-reel, single-payline slot machine. Match all three symbols to win.
+## Game Overview
+A 3-reel, single-payline slot machine built in Unity with C#.
+Match all three symbols on the middle line to win.
 
-## Run the WebGL build
-From the repository root:
+## Screenshots
+
+### Gameplay
+![Gameplay](Screenshots/Gameplay.png)
+
+### Paytable
+![Paytable](Screenshots/Paytable.png)
+
+## How to Play
+1. Choose a bet (10, 20, 50 or 100) with BET UP and BET DOWN.
+2. Press SPIN.
+3. Wins are added to your balance. You start with 1000.
+4. Open PAYTABLE to see payouts and rules.
+
+## Run the WebGL Build
+You need Python installed. Clone or download the repository, then run this from its root:
 
     python -m http.server 8000 --directory Build/WebGL
 
-Then open http://localhost:8000
+Open http://localhost:8000 in your browser.
 
-## Payouts (x bet)
-| Symbol | Weight | 3 in a line |
+## Payouts
+| Symbol | Weight | 3 in a line (x bet) |
 |---|---|---|
 | Cherry | 3 | 3 |
 | Bell | 4 | 2 |
@@ -20,13 +35,27 @@ Then open http://localhost:8000
 
 Theoretical return to player is about 92%, with a line win on about 21% of spins.
 
-## Bonus features
+## Bonus Features
 - BAR is Wild and substitutes for any other symbol.
 - 2 or more Cherries on the payline award 1 free spin at the same bet.
-- Animated lever.
+- Animated lever and staggered reel stops.
+- Paytable popup and "Play again?" popup.
+- Background music, spin, win and button click sounds.
 
 ## Approach
-- The outcome is picked by weighted RNG before the reels move; animation only displays it.
-- Rules (Paytable), randomness (SymbolPicker), animation (Reel), display (SlotUI) and
-  game flow (SlotMachine) are separate classes.
-- Symbols are ScriptableObjects, so balancing needs no code changes.
+- A weighted random generator picks the outcome before the reels move.
+  The animation only displays it.
+- Each class has one job: Paytable (win rules), SymbolPicker (randomness),
+  Reel (animation), SlotUI (display) and SlotMachine (game flow).
+- Symbols are ScriptableObjects, so odds and payouts can be changed without editing code.
+
+## Project Structure
+- Assets/Scripts: game code, split into Core, Reels and UI
+- Assets/Prefabs: reusable objects
+- Assets/UI: art
+- Assets/Sounds: audio
+- Build/WebGL: playable build
+
+## Credits
+- Art: provided with the assignment.
+- Audio: ElevenLabs.
