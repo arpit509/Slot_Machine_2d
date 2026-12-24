@@ -11,7 +11,7 @@ public class SlotMachine : MonoBehaviour
     [SerializeField] private int[] betOptions = { 10, 20, 50, 100 };
     [SerializeField] private int freeSpinsAwarded = 1;
 
-    [Header("Sounds (optional)")]
+    [Header("Sounds")]
     [SerializeField] private AudioSource audioSource;
     [SerializeField] private AudioClip spinClip, winClip;
 
